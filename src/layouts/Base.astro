@@ -1,0 +1,44 @@
+---
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/playfair-display';
+import '@fontsource-variable/playfair-display/wght-italic.css';
+import '../styles/global.css';
+
+interface Props { title?: string; description?: string; }
+const { title, description = 'All Heart Talent is a fictional independent agency representing models, actors and creators.' } = Astro.props;
+const links = [
+  { href: '/talent/', label: 'Talent' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f8f6f0" />
+    <title>{title ? `${title} | All Heart Talent` : 'All Heart Talent | Independent Talent Agency'}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="site-width flex items-center justify-between">
+        <a class="wordmark" href="/" aria-label="All Heart Talent home">All Heart<span>♥</span><small>TALENT</small></a>
+        <nav aria-label="Main navigation" class="flex items-center">
+          {links.map(({ href, label }) => <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? (Astro.url.pathname === href ? 'page' : 'location') : undefined}>{label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="site-width footer-main">
+        <div><a class="wordmark" href="/" aria-label="All Heart Talent home">All Heart<span>♥</span><small>TALENT</small></a><p>An independent talent agency.</p></div>
+        <div class="footer-links"><a href="/talent/">Talent</a><a href="/about/">About</a><a href="/contact/">Contact</a></div>
+        <a class="text-link" href="/contact/">Get in touch <span class="arrow-icon" aria-hidden="true"></span></a>
+      </div>
+      <div class="site-width footer-note">All Heart Talent · Fictional agency and roster</div>
+    </footer>
+  </body>
+</html>

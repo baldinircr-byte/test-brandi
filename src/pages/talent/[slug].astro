@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { talent } from '../../data/talent';
+
+export function getStaticPaths() {
+  return talent.map((person) => ({ params: { slug: person.slug }, props: { person } }));
+}
+
+const { person } = Astro.props;
+---
+<Base title={person.name} description={person.bio}>
+  <section class="site-width inner-section profile-section">
+    <a class="text-link back-link" href="/talent/"><span class="arrow-icon arrow-back" aria-hidden="true"></span> Back to talent</a>
+    <div class="profile-grid">
+      <img class="profile-image" src={`/images/${person.slug}.webp`} alt={`Portrait of ${person.name}`} width="512" height="768" />
+      <div>
+        <p class="eyebrow"><span class="accent-dot"></span> {person.categories.join(' / ')}</p>
+        <h1>{person.name}</h1>
+        <p class="profile-location">{person.location}, UK</p>
+        <p class="page-intro">{person.bio}</p>
+        <a href={`/contact/?talent=${person.slug}`} class="button button-dark">Enquire about {person.name.split(' ')[0]} <span class="arrow-icon" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </section>
+</Base>

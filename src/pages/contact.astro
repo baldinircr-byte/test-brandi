@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { talent } from '../data/talent';
+---
+<Base title="Contact">
+  <section class="site-width inner-section contact-section">
+    <p class="eyebrow"><span class="accent-dot"></span> Contact</p>
+    <h1>Let’s talk.</h1>
+    <p class="page-intro">Tell us who you’re interested in, what you’re making and when you need us.</p>
+    <div class="contact-details">
+      <h2 id="contact-heading">Bookings and enquiries</h2>
+      <a class="text-link" id="enquiry-email" href="mailto:bookings@allhearttalent.example">bookings@allhearttalent.example <span class="arrow-icon" aria-hidden="true"></span></a>
+      <p>London, UK</p>
+      <p class="contact-note">This sample agency uses a fictional email address.</p>
+    </div>
+    <script type="application/json" id="contact-roster" set:html={JSON.stringify(talent.map(({ slug, name }) => ({ slug, name })))} />
+  </section>
+</Base>
+<script>
+  const slug = new URLSearchParams(window.location.search).get('talent');
+  if (slug) {
+    const roster = JSON.parse(document.querySelector('#contact-roster')!.textContent!) as { slug: string; name: string }[];
+    const person = roster.find((entry) => entry.slug === slug);
+    if (person) {
+      document.querySelector('#contact-heading')!.textContent = `Booking enquiry for ${person.name}`;
+      document.querySelector<HTMLAnchorElement>('#enquiry-email')!.href =
+        `mailto:bookings@allhearttalent.example?subject=${encodeURIComponent(`Booking enquiry for ${person.name}`)}`;
+    }
+  }
+</script>

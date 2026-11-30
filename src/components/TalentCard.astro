@@ -1,0 +1,14 @@
+---
+import { talent } from '../data/talent';
+interface Props { person: (typeof talent)[number]; }
+const { person } = Astro.props;
+---
+<li class="talent-card" data-talent data-search={`${person.name} ${person.location} ${person.categories.join(' ')}`.toLowerCase()} data-categories={person.categories.join(',')}>
+  <a href={`/talent/${person.slug}/`} class="block">
+    <div class="portrait-frame"><img src={`/images/${person.slug}.webp`} alt="" width="512" height="768" loading="lazy" decoding="async" /></div>
+    <div class="card-label">
+      <div><h3>{person.name}</h3><p>{person.categories.join(' / ')}</p></div>
+      <span class="arrow-icon" aria-hidden="true"></span>
+    </div>
+  </a>
+</li>

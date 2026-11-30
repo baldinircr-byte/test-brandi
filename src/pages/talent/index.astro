@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import TalentCard from '../../components/TalentCard.astro';
+import { categories, talent } from '../../data/talent';
+---
+<Base title="Talent Directory">
+  <section class="site-width inner-section">
+    <p class="eyebrow"><span class="accent-dot"></span> The roster</p>
+    <h1>Talent directory.</h1>
+    <p class="page-intro">Meet the models, actors and creators we represent.</p>
+    <div class="directory-controls" hidden>
+      <fieldset class="filters">
+        <legend class="sr-only">Filter by category</legend>
+        {['All', ...categories].map((category) => <label class="filter"><input type="radio" name="category" value={category} checked={category === 'All'} /><span>{category}</span></label>)}
+      </fieldset>
+      <label class="search"><span class="sr-only">Search by name, location or category</span><input id="talent-search" type="search" placeholder="Search talent…" autocomplete="off" /></label>
+    </div>
+    <p id="result-count" class="result-count" role="status"></p>
+    <ul class="talent-grid">{talent.map((person) => <TalentCard person={person} />)}</ul>
+    <p id="no-results" hidden>No talent matches your search. Try a different name or category.</p>
+  </section>
+</Base>
+<script>
+  const controls = document.querySelector<HTMLElement>('.directory-controls')!;
+  const search = document.querySelector<HTMLInputElement>('#talent-search')!;
+  const categories = Array.from(controls.querySelectorAll<HTMLInputElement>('input[name="category"]'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-talent]'));
+  const count = document.querySelector<HTMLElement>('#result-count')!;
+  const empty = document.querySelector<HTMLElement>('#no-results')!;
+
+  function updateResults() {
+    const query = search.value.toLowerCase().trim();
+    const category = categories.find((input) => input.checked)?.value ?? 'All';
+    let visible = 0;
+
+    for (const card of cards) {
+      const matchesCategory = category === 'All' || card.dataset.categories?.split(',').includes(category);
+      const matchesQuery = card.dataset.search?.includes(query);
+      card.hidden = !(matchesCategory && matchesQuery);
+      if (!card.hidden) visible++;
+    }
+
+    count.textContent = `${visible} ${visible === 1 ? 'profile' : 'profiles'}`;
+    empty.hidden = visible > 0;
+  }
+
+  search.addEventListener('input', updateResults);
+  controls.addEventListener('change', updateResults);
+  window.addEventListener('pageshow', updateResults);
+  controls.hidden = false;
+  updateResults();
+</script>

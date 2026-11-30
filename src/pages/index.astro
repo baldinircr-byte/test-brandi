@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import TalentCard from '../components/TalentCard.astro';
+import { talent } from '../data/talent';
+---
+<Base>
+  <section class="hero">
+    <img class="hero-image" src="/images/hero.webp" alt="" fetchpriority="high" width="1536" height="1024" />
+    <div class="site-width hero-content relative">
+      <p class="eyebrow"><span class="accent-dot"></span> Independent talent agency</p>
+      <h1>Talent with<br /><em>heart.</em></h1>
+      <p class="hero-description">Representing models, actors and creators with a point of view.</p>
+      <a class="button button-light" href="/talent/">Explore our talent <span class="arrow-icon" aria-hidden="true"></span></a>
+    </div>
+    <span class="hero-location" aria-hidden="true">BASED IN LONDON, UK</span>
+  </section>
+
+  <section class="site-width roster-section" aria-labelledby="featured">
+    <div class="section-heading">
+      <div><p class="eyebrow"><span class="accent-dot"></span> The roster</p><h2 id="featured">Meet our talent.</h2></div>
+      <a class="text-link" href="/talent/">View full roster <span class="arrow-icon" aria-hidden="true"></span></a>
+    </div>
+    <ul class="talent-grid"><TalentCard person={talent[0]} /><TalentCard person={talent[1]} /><TalentCard person={talent[2]} /></ul>
+  </section>
+
+  <section class="agency-band">
+    <div class="site-width agency-grid">
+      <img src="/images/studio.webp" alt="Two creatives in a sunlit studio" width="1536" height="1024" loading="lazy" />
+      <div><p class="eyebrow"><span class="accent-dot"></span> Our agency</p><h2>Good work starts with good people.</h2><p>We’re a London-based agency bringing distinctive talent and thoughtful creative teams together.</p><a class="text-link" href="/about/">About All Heart <span class="arrow-icon" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+</Base>
